@@ -1,0 +1,343 @@
+/* Victorious Neon — a dark-neon theme for Obsidian
+   Brand: background #0B0F1A, cyan #00E5FF, magenta #FF2BD6
+   Author: Don Victor (https://github.com/Victorious93) */
+
+.theme-dark,
+.theme-light {
+  --vn-bg: #0b0f1a;
+  --vn-cyan: #00e5ff;
+  --vn-magenta: #ff2bd6;
+
+  --vn-cyan-rgb: 0, 229, 255;
+  --vn-magenta-rgb: 255, 43, 214;
+}
+
+/* ---------- Dark (primary) ---------- */
+.theme-dark {
+  color-scheme: dark;
+
+  --color-base-00: #0b0f1a;
+  --color-base-05: #0e1424;
+  --color-base-10: #111829;
+  --color-base-20: #151d31;
+  --color-base-25: #1a2440;
+  --color-base-30: #222e4d;
+  --color-base-35: #2c3a5e;
+  --color-base-40: #3b4a73;
+  --color-base-50: #56668f;
+  --color-base-60: #8392b8;
+  --color-base-70: #aab6d6;
+  --color-base-100: #e8f1ff;
+
+  --color-accent-hsl: 187, 100%, 50%;
+  --color-accent: #00e5ff;
+  --color-accent-1: #00e5ff;
+  --color-accent-2: #33ecff;
+
+  --color-red: #ff4d6d;
+  --color-orange: #ff9e3d;
+  --color-yellow: #ffe14d;
+  --color-green: #39ff9c;
+  --color-cyan: #00e5ff;
+  --color-blue: #4d8dff;
+  --color-purple: #b04dff;
+  --color-pink: #ff2bd6;
+
+  --background-primary: #0b0f1a;
+  --background-primary-alt: #0e1424;
+  --background-secondary: #0e1424;
+  --background-secondary-alt: #0b0f1a;
+  --background-modifier-border: #222e4d;
+  --background-modifier-border-hover: rgba(0, 229, 255, 0.45);
+  --background-modifier-border-focus: #00e5ff;
+  --background-modifier-hover: rgba(0, 229, 255, 0.08);
+  --background-modifier-active-hover: rgba(255, 43, 214, 0.16);
+  --background-modifier-form-field: #0e1424;
+  --background-modifier-cover: rgba(5, 7, 13, 0.85);
+  --background-modifier-box-shadow: rgba(0, 229, 255, 0.12);
+
+  --text-normal: #e8f1ff;
+  --text-muted: #aab6d6;
+  --text-faint: #56668f;
+  --text-accent: #00e5ff;
+  --text-accent-hover: #ff2bd6;
+  --text-on-accent: #0b0f1a;
+  --text-selection: rgba(255, 43, 214, 0.28);
+  --text-highlight-bg: rgba(255, 43, 214, 0.3);
+
+  --interactive-normal: #151d31;
+  --interactive-hover: #1a2440;
+  --interactive-accent: #00e5ff;
+  --interactive-accent-hover: #33ecff;
+
+  --link-color: #00e5ff;
+  --link-color-hover: #ff2bd6;
+  --link-external-color: #ff2bd6;
+  --link-external-color-hover: #00e5ff;
+  --link-unresolved-color: #ff2bd6;
+  --link-unresolved-opacity: 0.8;
+
+  --tag-color: #ff2bd6;
+  --tag-background: rgba(255, 43, 214, 0.12);
+  --tag-background-hover: rgba(255, 43, 214, 0.22);
+  --tag-border-color: rgba(255, 43, 214, 0.45);
+  --tag-border-width: 1px;
+
+  --blockquote-border-color: #ff2bd6;
+  --blockquote-background-color: rgba(255, 43, 214, 0.06);
+  --code-background: #0e1424;
+  --code-normal: #aab6d6;
+  --hr-color: #222e4d;
+  --scrollbar-thumb-bg: rgba(0, 229, 255, 0.25);
+  --scrollbar-active-thumb-bg: rgba(0, 229, 255, 0.55);
+
+  --h1-color: #00e5ff;
+  --h2-color: #33ecff;
+  --h3-color: #ff2bd6;
+  --h4-color: #ff62e0;
+  --h5-color: #aab6d6;
+  --h6-color: #8392b8;
+
+  --vn-glow: 0 0 6px rgba(0, 229, 255, 0.55), 0 0 18px rgba(0, 229, 255, 0.25);
+  --vn-glow-magenta: 0 0 6px rgba(255, 43, 214, 0.55), 0 0 18px rgba(255, 43, 214, 0.25);
+}
+
+/* ---------- Light (readable companion) ---------- */
+.theme-light {
+  color-scheme: light;
+
+  --color-base-00: #ffffff;
+  --color-base-10: #f6f8fc;
+  --color-base-20: #eef2fa;
+  --color-base-25: #e6ebf6;
+  --color-base-30: #d5dcee;
+  --color-base-35: #c3cce4;
+  --color-base-40: #aab6d6;
+  --color-base-50: #7a88ad;
+  --color-base-60: #56668f;
+  --color-base-70: #2c3a5e;
+  --color-base-100: #0b0f1a;
+
+  --color-accent-hsl: 187, 100%, 34%;
+  --color-accent: #00a3b8;
+  --color-accent-1: #00a3b8;
+  --color-accent-2: #008fa1;
+
+  --color-pink: #c4009f;
+  --color-cyan: #00a3b8;
+
+  --background-primary: #ffffff;
+  --background-primary-alt: #f6f8fc;
+  --background-secondary: #eef2fa;
+  --background-secondary-alt: #e6ebf6;
+  --background-modifier-border: #d5dcee;
+  --background-modifier-hover: rgba(0, 163, 184, 0.1);
+
+  --text-normal: #0b0f1a;
+  --text-muted: #2c3a5e;
+  --text-faint: #7a88ad;
+  --text-accent: #007c8c;
+  --text-accent-hover: #c4009f;
+  --text-on-accent: #ffffff;
+  --text-selection: rgba(255, 43, 214, 0.2);
+  --text-highlight-bg: rgba(255, 43, 214, 0.22);
+
+  --interactive-accent: #00a3b8;
+  --interactive-accent-hover: #008fa1;
+
+  --link-color: #007c8c;
+  --link-color-hover: #c4009f;
+  --link-external-color: #c4009f;
+  --link-unresolved-color: #c4009f;
+
+  --tag-color: #c4009f;
+  --tag-background: rgba(255, 43, 214, 0.1);
+  --tag-background-hover: rgba(255, 43, 214, 0.18);
+  --tag-border-color: rgba(196, 0, 159, 0.4);
+  --tag-border-width: 1px;
+
+  --blockquote-border-color: #c4009f;
+  --blockquote-background-color: rgba(255, 43, 214, 0.05);
+
+  --h1-color: #007c8c;
+  --h2-color: #008fa1;
+  --h3-color: #c4009f;
+  --h4-color: #c4009f;
+  --h5-color: #2c3a5e;
+  --h6-color: #56668f;
+
+  --vn-glow: none;
+  --vn-glow-magenta: none;
+}
+
+/* ---------- Shared styling ---------- */
+.theme-dark,
+.theme-light {
+  --font-text-theme: "Inter", var(--font-default);
+  --font-monospace-theme: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --bold-weight: 700;
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+}
+
+/* Headings glow in dark mode */
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-source-view.mod-cm6 .cm-header-1,
+.theme-dark .inline-title {
+  text-shadow: var(--vn-glow);
+}
+.theme-dark .markdown-rendered h3,
+.theme-dark .markdown-source-view.mod-cm6 .cm-header-3 {
+  text-shadow: var(--vn-glow-magenta);
+}
+
+.theme-dark .markdown-rendered h1,
+.theme-dark .markdown-rendered h2 {
+  border-bottom: 1px solid rgba(var(--vn-cyan-rgb), 0.25);
+  padding-bottom: 0.2em;
+}
+
+/* Links: neon on hover */
+.theme-dark .markdown-rendered a:hover,
+.theme-dark .cm-hmd-internal-link:hover {
+  text-shadow: var(--vn-glow-magenta);
+}
+
+/* Inline code & code blocks */
+.markdown-rendered code,
+.markdown-source-view.mod-cm6 .cm-inline-code {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+.markdown-rendered pre {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--vn-magenta);
+  border-radius: var(--radius-m);
+}
+.theme-dark .markdown-rendered pre {
+  box-shadow: 0 0 14px rgba(var(--vn-magenta-rgb), 0.08);
+}
+
+/* Blockquotes */
+.markdown-rendered blockquote {
+  border-left-width: 3px;
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+/* Tables */
+.markdown-rendered table th {
+  color: var(--vn-cyan);
+  border-bottom: 2px solid var(--vn-cyan);
+}
+.theme-light .markdown-rendered table th {
+  color: #007c8c;
+  border-bottom-color: #00a3b8;
+}
+
+/* Checkboxes & lists */
+.theme-dark input[type="checkbox"]:checked {
+  background-color: var(--vn-cyan);
+  box-shadow: var(--vn-glow);
+}
+.markdown-rendered ul > li::marker,
+.markdown-rendered ol > li::marker {
+  color: var(--vn-magenta);
+}
+.theme-light .markdown-rendered ul > li::marker,
+.theme-light .markdown-rendered ol > li::marker {
+  color: #c4009f;
+}
+
+/* Buttons */
+.theme-dark button.mod-cta {
+  color: #0b0f1a;
+  background-color: var(--vn-cyan);
+  box-shadow: var(--vn-glow);
+}
+.theme-dark button.mod-cta:hover {
+  background-color: var(--vn-magenta);
+  box-shadow: var(--vn-glow-magenta);
+}
+.theme-dark button.mod-warning {
+  box-shadow: 0 0 8px rgba(255, 77, 109, 0.4);
+}
+
+/* Sidebar & file explorer */
+.theme-dark .nav-file-title.is-active,
+.theme-dark .nav-folder-title.is-active {
+  color: var(--vn-cyan);
+  background-color: rgba(var(--vn-cyan-rgb), 0.1);
+  box-shadow: inset 2px 0 0 var(--vn-cyan);
+}
+.theme-dark .nav-file-title:hover,
+.theme-dark .tree-item-self:hover {
+  color: var(--vn-cyan);
+}
+
+/* Tabs */
+.theme-dark .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 var(--vn-magenta);
+}
+.theme-dark .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--vn-cyan);
+}
+
+/* Status bar */
+.theme-dark .status-bar {
+  border-top: 1px solid rgba(var(--vn-cyan-rgb), 0.3);
+  background-color: #0b0f1a;
+}
+
+/* Dividers glow lightly */
+.theme-dark .workspace-split.mod-vertical > .workspace-leaf-resize-handle:hover,
+.theme-dark .workspace-split.mod-horizontal > .workspace-leaf-resize-handle:hover {
+  background-color: var(--vn-cyan);
+  box-shadow: var(--vn-glow);
+}
+
+/* Callouts: neon tints */
+.theme-dark .callout {
+  border: 1px solid rgba(var(--callout-color), 0.35);
+  border-radius: var(--radius-m);
+}
+.theme-dark .callout[data-callout="info"],
+.theme-dark .callout[data-callout="note"] {
+  --callout-color: 0, 229, 255;
+}
+.theme-dark .callout[data-callout="tip"],
+.theme-dark .callout[data-callout="quote"] {
+  --callout-color: 255, 43, 214;
+}
+
+/* Modals & suggestions */
+.theme-dark .modal,
+.theme-dark .menu,
+.theme-dark .suggestion-container,
+.theme-dark .popover {
+  border: 1px solid rgba(var(--vn-cyan-rgb), 0.35);
+  box-shadow: 0 0 24px rgba(var(--vn-cyan-rgb), 0.15);
+}
+.theme-dark .suggestion-item.is-selected,
+.theme-dark .menu-item.selected {
+  background-color: rgba(var(--vn-magenta-rgb), 0.18);
+}
+
+/* Focus ring */
+.theme-dark :is(input, textarea, select):focus {
+  border-color: var(--vn-cyan);
+  box-shadow: 0 0 0 2px rgba(var(--vn-cyan-rgb), 0.25);
+}
+
+/* Selection */
+.theme-dark ::selection {
+  background-color: rgba(var(--vn-magenta-rgb), 0.35);
+}
+
+/* Reduce motion respect: no animations are used. */

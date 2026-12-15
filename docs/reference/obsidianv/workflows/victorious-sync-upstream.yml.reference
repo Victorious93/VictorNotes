@@ -1,0 +1,32 @@
+name: Victorious sync upstream
+
+# Merges obsidianmd/obsidian-releases master into this fork's master once a day.
+# It MERGES (never force-pushes), so Victorious additions under victorious/ survive.
+# If the merge conflicts, the API call fails, nothing is changed, and this run turns red.
+
+on:
+  schedule:
+    # Daily, offset off :00 because scheduled runs are delayed at the top of the hour.
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: victorious-sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Victorious93/ObsidianV'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream master into master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # GitHub's merge-upstream endpoint: fast-forwards when possible, otherwise creates a
+          # merge commit; returns 409 on conflicts without changing anything.
+          gh api --method POST "repos/${{ github.repository }}/merge-upstream" -f branch=master

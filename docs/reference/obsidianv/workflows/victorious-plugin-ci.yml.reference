@@ -1,0 +1,42 @@
+name: Victorious plugin CI
+
+on:
+  pull_request:
+    paths:
+      - "victorious/plugins/victorious-neon-toolkit/**"
+      - ".github/workflows/victorious-plugin-ci.yml"
+  push:
+    branches: [master]
+    paths:
+      - "victorious/plugins/victorious-neon-toolkit/**"
+      - ".github/workflows/victorious-plugin-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: victorious/plugins/victorious-neon-toolkit
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.x"
+          cache: npm
+          cache-dependency-path: victorious/plugins/victorious-neon-toolkit/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Check build output
+        run: test -s main.js && test -s manifest.json && test -s styles.css
