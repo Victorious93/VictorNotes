@@ -1,0 +1,27 @@
+/* Victorious Neon Toolkit - neon accents (enabled via the body class set by the plugin) */
+.vnt-status-bar {
+  font-variant-numeric: tabular-nums;
+}
+
+body.vnt-neon-accents .vnt-status-bar {
+  color: #00e5ff;
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.55);
+}
+
+body.vnt-neon-accents .vnt-status-bar .vnt-sep {
+  color: #ff2bd6;
+}
+
+body.vnt-neon-accents .status-bar {
+  border-top: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+body.vnt-neon-accents .markdown-rendered h1,
+body.vnt-neon-accents .markdown-source-view.mod-cm6 .cm-header-1 {
+  text-shadow: 0 0 6px rgba(0, 229, 255, 0.45);
+}
+
+body.vnt-neon-accents .markdown-rendered a.tag,
+body.vnt-neon-accents .cm-hashtag {
+  color: #ff2bd6;
+}

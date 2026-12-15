@@ -1,0 +1,84 @@
+name: Victorious registry CI
+
+on:
+  pull_request:
+    paths:
+      - "victorious/*.json"
+      - "victorious/plugins/*/manifest.json"
+      - "victorious/themes/*/manifest.json"
+      - ".github/workflows/victorious-registry-ci.yml"
+  push:
+    branches: [master]
+    paths:
+      - "victorious/*.json"
+      - "victorious/plugins/*/manifest.json"
+      - "victorious/themes/*/manifest.json"
+      - ".github/workflows/victorious-registry-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate plugins registry
+        run: |
+          set -euo pipefail
+          F=victorious/community-plugins.json
+          jq -e 'type == "array"' "$F" > /dev/null || { echo "::error::$F is not a JSON array"; exit 1; }
+          jq -e 'all(.[];
+            (.id|type)=="string" and (.id|length)>0
+            and (.name|type)=="string" and (.name|length)>0
+            and (.author|type)=="string"
+            and (.description|type)=="string"
+            and (.repo|type)=="string" and (.repo|test("^[^/[:space:]]+/[^/[:space:]]+$")))' "$F" > /dev/null \
+            || { echo "::error::$F: entries missing required fields or malformed repo"; exit 1; }
+          [ "$(jq '[.[].id] | group_by(.) | map(select(length>1)) | length' "$F")" = "0" ] \
+            || { echo "::error::$F: duplicate ids"; exit 1; }
+          for id in $(jq -r '.[] | select(.repo=="Victorious93/ObsidianV") | .id' "$F"); do
+            M="victorious/plugins/$id/manifest.json"
+            test -f "$M" || { echo "::error::missing $M for plugin $id"; exit 1; }
+            [ "$(jq -r .id "$M")" = "$id" ] || { echo "::error::$M id does not match $id"; exit 1; }
+          done
+          echo "plugins registry OK ($(jq length "$F") entries)"
+
+      - name: Validate themes registry
+        run: |
+          set -euo pipefail
+          F=victorious/community-css-themes.json
+          jq -e 'type == "array"' "$F" > /dev/null || { echo "::error::$F is not a JSON array"; exit 1; }
+          jq -e 'all(.[];
+            (.name|type)=="string" and (.name|length)>0
+            and (.author|type)=="string"
+            and (.repo|type)=="string" and (.repo|test("^[^/[:space:]]+/[^/[:space:]]+$"))
+            and (.screenshot|type)=="string"
+            and (.modes|type)=="array" and (.modes|length)>0 and all(.modes[]; . == "dark" or . == "light"))' "$F" > /dev/null \
+            || { echo "::error::$F: entries missing required fields or malformed"; exit 1; }
+          [ "$(jq '[.[].name] | group_by(.) | map(select(length>1)) | length' "$F")" = "0" ] \
+            || { echo "::error::$F: duplicate names"; exit 1; }
+          jq -c '.[] | select(.repo=="Victorious93/ObsidianV")' "$F" | while read -r e; do
+            name=$(echo "$e" | jq -r .name)
+            slug=$(echo "$name" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]\+/-/g; s/^-//; s/-$//')
+            D="victorious/themes/$slug"
+            test -f "$D/manifest.json" || { echo "::error::missing $D/manifest.json for theme $name"; exit 1; }
+            test -f "$D/theme.css" || { echo "::error::missing $D/theme.css for theme $name"; exit 1; }
+            [ "$(jq -r .name "$D/manifest.json")" = "$name" ] || { echo "::error::$D/manifest.json name mismatch"; exit 1; }
+            test -f "$(echo "$e" | jq -r .screenshot)" || { echo "::error::screenshot file missing for $name"; exit 1; }
+          done
+          echo "themes registry OK ($(jq length "$F") entries)"
+
+      - name: Validate manifests are JSON
+        run: |
+          set -euo pipefail
+          for m in victorious/plugins/*/manifest.json victorious/themes/*/manifest.json; do
+            jq -e '(.name|type)=="string" and (.version|type)=="string" and (.minAppVersion|type)=="string"' "$m" > /dev/null \
+              || { echo "::error::$m missing name/version/minAppVersion"; exit 1; }
+          done
+          for m in victorious/plugins/*/manifest.json; do
+            jq -e '(.id|type)=="string" and (.description|type)=="string" and (.author|type)=="string"' "$m" > /dev/null \
+              || { echo "::error::$m missing id/description/author"; exit 1; }
+          done
+          echo "manifests OK"
