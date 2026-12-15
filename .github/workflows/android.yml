@@ -1,0 +1,70 @@
+name: Android CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Unit tests + debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Install Android packages
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          SDKMANAGER="$(find "$SDK/cmdline-tools" -name sdkmanager -type f | sort | tail -n1)"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK" "platform-tools" "build-tools;35.0.0" "platforms;android-35"
+
+      - name: Unit tests (notes-core, core, app)
+        run: ./gradlew --no-daemon --stacktrace :notes-core:test :core:test :app:testDebugUnitTest
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Show APK and SHA-256
+        run: |
+          ls -lh app/build/outputs/apk/debug/*.apk
+          sha256sum app/build/outputs/apk/debug/*.apk
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: test-reports
+          path: |
+            notes-core/build/reports/tests/
+            core/build/reports/tests/
+            app/build/reports/tests/
+          retention-days: 7
+
+      # Best effort: the account may be near its Actions storage limit.
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: victornotes-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
