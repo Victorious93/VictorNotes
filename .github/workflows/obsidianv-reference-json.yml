@@ -1,0 +1,32 @@
+name: ObsidianV reference JSON check
+
+on:
+  pull_request:
+    paths:
+      - "docs/reference/obsidianv/**"
+      - ".github/workflows/obsidianv-reference-json.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/reference/obsidianv/**"
+      - ".github/workflows/obsidianv-reference-json.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check every JSON file under docs/reference/obsidianv is valid
+        run: |
+          set -euo pipefail
+          n=0
+          while IFS= read -r -d '' f; do
+            python3 -m json.tool "$f" > /dev/null || { echo "::error::invalid JSON: $f"; exit 1; }
+            echo "ok $f"
+            n=$((n+1))
+          done < <(find docs/reference/obsidianv -type f -name '*.json' -print0)
+          echo "checked $n JSON files"
+          [ "$n" -gt 0 ]
