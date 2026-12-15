@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;font-size:16px}
+:root{--font-default:Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+.app{display:flex;height:100vh;width:100vw}
+.side{width:230px;background:var(--background-secondary);border-right:1px solid var(--background-modifier-border);padding:12px;color:var(--text-muted);font-size:14px}
+.side .nav-file-title{padding:5px 8px;border-radius:4px;margin:2px 0}
+.main{flex:1;display:flex;flex-direction:column;background:var(--background-primary)}
+.tabs{display:flex;background:var(--background-secondary);border-bottom:1px solid var(--background-modifier-border)}
+.tabs .workspace-tab-header{padding:8px 16px;font-size:13px;color:var(--text-muted)}
+.content{flex:1;padding:24px 48px;color:var(--text-normal);overflow:hidden;line-height:1.6;font-family:var(--font-text-theme)}
+.status-bar{padding:4px 12px;font-size:12px;color:var(--text-muted);text-align:right}
+h1,h2,h3{margin:.5em 0 .3em}h1{font-size:2em;color:var(--h1-color)}h2{font-size:1.5em;color:var(--h2-color)}h3{font-size:1.2em;color:var(--h3-color)}
+blockquote{margin:12px 0;padding:6px 14px;border-left:3px solid var(--blockquote-border-color);background:var(--blockquote-background-color);color:var(--text-muted)}
+pre{padding:12px;background:var(--code-background);font-family:var(--font-monospace-theme);font-size:13px;color:var(--code-normal);margin:12px 0}
+code{background:var(--code-background);padding:1px 5px;font-family:var(--font-monospace-theme);font-size:.9em;color:var(--code-normal)}
+a{color:var(--link-color)}table{border-collapse:collapse;margin:12px 0}th,td{padding:6px 14px;text-align:left;border-bottom:1px solid var(--background-modifier-border)}
+.tag{color:var(--tag-color);background:var(--tag-background);border:1px solid var(--tag-border-color);border-radius:12px;padding:1px 8px;font-size:13px}
+</style><link rel="stylesheet" href="../theme.css"></head>
+<body class="theme-light"><div class="app"><div class="side"><div style="color:var(--text-normal);margin-bottom:8px;font-weight:600">Victorious Vault</div>
+<div class="nav-file-title">Fleet Bots</div><div class="nav-file-title is-active">ObsidianV Project</div><div class="nav-file-title">Daily Log 2026-12-12</div><div class="nav-file-title">VictorStudio</div><div class="nav-file-title">Merch Ideas</div></div>
+<div class="main"><div class="tabs"><div class="workspace-tab-header is-active"><span class="workspace-tab-header-inner-title">ObsidianV Project</span></div><div class="workspace-tab-header"><span class="workspace-tab-header-inner-title">Daily Log</span></div></div>
+<div class="content markdown-rendered"><h1>ObsidianV Project</h1><span class="tag">#victorious</span> <span class="tag">#project</span>
+<h2>Goals</h2><ul><li>Ship the <a href="#">Victorious Neon</a> theme</li><li>Ship the neon toolkit plugin</li></ul>
+<h3>Notes</h3><blockquote>Dark base <code>#0B0F1A</code>, cyan <code>#00E5FF</code>, magenta <code>#FF2BD6</code>.</blockquote>
+<pre>npm run build   # esbuild bundles main.js</pre>
+<table><thead><tr><th>Item</th><th>Status</th></tr></thead><tbody><tr><td>Theme</td><td>Done</td></tr><tr><td>Plugin</td><td>Building</td></tr></tbody></table></div>
+<div class="status-bar">42 notes · 12,345 words</div></div></div></body></html>
