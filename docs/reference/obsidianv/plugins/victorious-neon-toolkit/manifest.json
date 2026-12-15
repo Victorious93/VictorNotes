@@ -1,0 +1,10 @@
+{
+  "id": "victorious-neon-toolkit",
+  "name": "Victorious Neon Toolkit",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Victorious note templates (project, daily log, fleet bot), a vault stats status bar, and optional neon accents.",
+  "author": "Don Victor",
+  "authorUrl": "https://github.com/Victorious93",
+  "isDesktopOnly": false
+}
