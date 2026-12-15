@@ -1,0 +1,23 @@
+{
+  "name": "victorious-neon-toolkit",
+  "version": "1.0.0",
+  "description": "Victorious Neon Toolkit for Obsidian",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+  },
+  "keywords": [],
+  "author": "Don Victor",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "builtin-modules": "^4.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.16.0",
+    "tslib": "^2.8.0",
+    "typescript": "^5.6.0"
+  }
+}
