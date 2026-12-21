@@ -90,7 +90,7 @@ One bot, one job.
 ## Open work
 - [ ]
 
-## Decisions needed from Don
+## Decisions needed from Victorious
 -
 `,
   },

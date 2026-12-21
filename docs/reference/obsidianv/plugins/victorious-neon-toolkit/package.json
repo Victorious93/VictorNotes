@@ -10,7 +10,7 @@
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
   },
   "keywords": [],
-  "author": "Don Victor",
+  "author": "Victorious",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.0.0",

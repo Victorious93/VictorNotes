@@ -1,8 +1,8 @@
 # ObsidianV harvest (reference only)
 
-This folder keeps Don Victor's own work from **Victorious93/ObsidianV**, a fork of `obsidianmd/obsidian-releases`. It was copied on Dec 14, 2026, before ObsidianV is deleted. Everything here is **reference material** for VictorNotes. It is not app code and it does not run.
+This folder keeps Victorious's own work from **Victorious93/ObsidianV**, a fork of `obsidianmd/obsidian-releases`. It was copied on Dec 14, 2026, before ObsidianV is deleted. Everything here is **reference material** for VictorNotes. It is not app code and it does not run.
 
-Developer attribution: Victorious. Author of the copied work: Don Victor (https://github.com/Victorious93).
+Developer attribution: Victorious. Author of the copied work: Victorious (https://github.com/Victorious93).
 
 ## Source
 
@@ -40,8 +40,8 @@ Original path: `victorious/plugins/victorious-neon-toolkit/`
 ### registry/ (PR #3)
 Original path: `victorious/`
 
-- `community-plugins.json` - the Victorious-only plugin registry (one entry: Victorious Neon Toolkit). This is Don's own list, **not** Obsidian's community list.
-- `community-css-themes.json` - the Victorious-only theme registry (one entry: Victorious Neon). Also Don's own list.
+- `community-plugins.json` - the Victorious-only plugin registry (one entry: Victorious Neon Toolkit). This is Victorious's own list, **not** Obsidian's community list.
+- `community-css-themes.json` - the Victorious-only theme registry (one entry: Victorious Neon). Also Victorious's own list.
 - `README.md` - registry layout, schema and CI notes (was `victorious/README.md`).
 
 ### workflows/ (PR #2, #3, #4)
@@ -59,7 +59,7 @@ Stored with a `.reference` suffix under `docs/`, **not** in `.github/workflows/`
 
 ## Deliberately left out
 
-These are upstream Obsidian files (or fork mirrors of them), not Don's work:
+These are upstream Obsidian files (or fork mirrors of them), not Victorious's work:
 
 - `community-plugins.json`, `community-css-themes.json` (repo root)
 - `community-plugin-stats.json`

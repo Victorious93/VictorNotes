@@ -29,6 +29,6 @@ CI: `.github/workflows/victorious-plugin-ci.yml` runs install, typecheck and bui
 
 ## Status
 
-Not published as a GitHub release and not submitted to the official Obsidian directory. Official listing would need its own repository, a tagged release (with main.js, manifest.json, styles.css) and a PR to obsidianmd/obsidian-releases, which needs Don's approval.
+Not published as a GitHub release and not submitted to the official Obsidian directory. Official listing would need its own repository, a tagged release (with main.js, manifest.json, styles.css) and a PR to obsidianmd/obsidian-releases, which needs Victorious's approval.
 
-Author: Don Victor (https://github.com/Victorious93). License: MIT.
+Author: Victorious (https://github.com/Victorious93). License: MIT.
