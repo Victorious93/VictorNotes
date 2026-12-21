@@ -33,4 +33,4 @@ These entries are **not** in the official directory. Listing the plugin or theme
 1. A separate repository for each (the official directory expects `manifest.json` at the repo root and, for plugins, a GitHub release with `main.js`, `manifest.json`, `styles.css`).
 2. A pull request to obsidianmd/obsidian-releases adding the entry.
 
-Both are outward-facing actions and need Don's approval first.
+Both are outward-facing actions and need Victorious's approval first.

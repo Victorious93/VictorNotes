@@ -18,7 +18,7 @@ Dark mode is the primary design (neon glow on headings, links, tabs, buttons, ca
 1. Copy `manifest.json` and `theme.css` from this folder into `<your vault>/.obsidian/themes/Victorious Neon/`.
 2. In Obsidian: Settings -> Appearance -> Themes -> choose **Victorious Neon**.
 
-Official community-theme listing would need this theme in its own repository plus a PR to obsidianmd/obsidian-releases; that has not been done and needs Don's approval.
+Official community-theme listing would need this theme in its own repository plus a PR to obsidianmd/obsidian-releases; that has not been done and needs Victorious's approval.
 
 ## Files
 
@@ -27,4 +27,4 @@ Official community-theme listing would need this theme in its own repository plu
 - `screenshot-dark.png`, `screenshot-light.png` - preview renders
 - `preview/` - HTML mocks used to render the screenshots
 
-Author: Don Victor (https://github.com/Victorious93)
+Author: Victorious (https://github.com/Victorious93)
