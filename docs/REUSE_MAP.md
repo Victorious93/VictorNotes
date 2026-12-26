@@ -17,14 +17,16 @@ Audit date: 2026-12-14 (read-only; no other repo was changed).
 VictorFiles has no license file yet. Both repos are owned by Victorious93, so the copy is the
 owner reusing their own code. Attribution is kept in file headers and `notes-core/PROVENANCE.md`.
 
-## Plan: one shared notes library
+## One shared notes library
 
-The directive asks for one shared, versioned library used by both apps. Steps:
+The directive asks for one shared library used by both apps. This is done with a pinned git submodule, with no published package:
 
 1. (done) Keep `notes-core` identical to VictorFiles and in the same package.
-2. Publish `notes-core` as a versioned artifact (GitHub Packages or JitPack tag) from one repo.
-3. VictorFiles switches its `core/notes` to depend on that artifact (a PR in VictorFiles, by its owner bot).
-4. Delete the duplicate copy. Until then, `scripts/check-notes-core-sync.sh <VictorFiles checkout>` shows drift.
+2. (done) Victorious93/VictorFiles#101 (merged as `354e1d2`) adds this repo as a submodule at `third_party/VictorNotes`, pinned to `1ea3cc5`.
+3. (done) VictorFiles includes `:notes-core` from `third_party/VictorNotes/notes-core`, and its `:core` depends on it with `api`.
+4. (done) VictorFiles deleted its 6 duplicate source files. Before removal they were byte-identical to this repo, with no drift.
+
+`notes-core` is compiled into both APKs, so both apps stay standalone. To update the engine, change it here, then move the submodule pin in VictorFiles. `scripts/check-notes-core-sync.sh <VictorFiles checkout>` checks that VictorFiles builds this copy and keeps none of its own.
 
 Known engine limits to fix in the shared library (not here alone): note titles must be unique
 across folders; `Vault.renameNote` drops the leading `/` on root-level notes in picked folders

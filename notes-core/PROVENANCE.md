@@ -13,5 +13,6 @@ This module is the notes engine from **Victorious93/VictorFiles**, reused as is.
 ## Rules
 
 - The Kotlin files are **byte-for-byte copies**. The package name `ai.victorious.filemanager.core.notes` is kept on purpose, so VictorFiles can later depend on this module (or a published version of it) with no code changes.
-- Do not edit these files only here. Fix bugs in both repos, or better, finish the shared-library plan in `docs/REUSE_MAP.md` so there is one copy.
-- `scripts/check-notes-core-sync.sh` compares this folder with a VictorFiles checkout and shows any drift.
+- This folder is now the single copy. Since Victorious93/VictorFiles#101 (merge `354e1d2`), VictorFiles compiles `notes-core` from a pinned git submodule at `third_party/VictorNotes` and no longer keeps its own copy. The module is compiled into both APKs, so each app stays standalone.
+- Edit the engine only here. VictorFiles picks up a change when its submodule pin is moved to the new VictorNotes commit.
+- `scripts/check-notes-core-sync.sh <VictorFiles checkout>` checks that VictorFiles has no copy of its own and that its submodule holds the same `notes-core` files.
