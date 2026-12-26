@@ -78,9 +78,9 @@ No real screenshots yet. They will be added after the first on-device test.
 VictorFiles (also by Victorious) already has an Obsidian-style notes engine. VictorNotes does not
 rebuild it.
 
-- `notes-core/` is an exact copy of VictorFiles' engine at commit `36f873c`: wikilinks,
+- `notes-core/` started as an exact copy of VictorFiles' engine at commit `36f873c` and is now the single copy, which VictorFiles builds through a pinned submodule (VictorFiles#101): wikilinks,
   backlinks, tags, frontmatter, Markdown preview, vault, daily notes, templates, rename with link
-  updates, graph layout. The package name is kept so both apps can later share one library.
+  updates, graph layout. The package name is kept so VictorFiles can use this module unchanged.
 - The folder readers `FileNoteIo` and `SafNoteIo` are copied from VictorFiles with small,
   documented changes.
 - VictorNotes adds its own `core/` module for tasks, reminders and safe file storage, and a new
