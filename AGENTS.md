@@ -14,7 +14,7 @@ then [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/REUSE_MAP.md](docs/REUS
 ## Hard rules
 
 - **Standalone.** VictorNotes must work with no other app, no account, no internet and no AI. Fleet links are optional add-ons.
-- **Reuse, don't duplicate.** The notes engine is `notes-core` (from VictorFiles). Don't write a second one. Don't edit `notes-core` here alone; follow the shared-library plan in REUSE_MAP.md. Check other fleet repos before adding a feature they already have.
+- **Reuse, don't duplicate.** The notes engine is `notes-core` (from VictorFiles). Don't write a second one. Edit `notes-core` only here; VictorFiles builds it from a pinned submodule of this repo (see REUSE_MAP.md). Check other fleet repos before adding a feature they already have.
 - **Don't touch `docs/reference/obsidianv/`.** It is the only archived copy of the old ObsidianV reference. Don't link to the ObsidianV repo (it was deleted).
 - **No mock features in production.** No placeholder screens or fake data. If it isn't real, don't show it.
 - **Truth in reporting.** Never invent build or test results. Report separately: implemented, built, CI-tested, emulator-tested, device-tested. Label claims [Certain], [Likely] or [Guessing].

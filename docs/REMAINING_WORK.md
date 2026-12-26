@@ -31,7 +31,7 @@ Legend: **P0** blocks real use · **P1** next phase · **P2** later. Status word
 
 ## P1 — knowledge (phase 2)
 
-- open: Shared notes library (see `docs/REUSE_MAP.md`): publish `notes-core`, switch VictorFiles to it, remove the copy.
+- done: Shared notes library (see `docs/REUSE_MAP.md`): VictorFiles#101 builds `notes-core` from a pinned VictorNotes submodule and removed its own copy.
 - open: Converge with droidcommand-AI `core-notes` (BM25 search could move into the shared library).
 - open: Note delete / move to a `.trash` folder, note history and restore.
 - open: Attachments and embedded notes (`![[...]]`), images in preview.
