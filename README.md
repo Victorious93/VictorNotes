@@ -147,3 +147,7 @@ Claude Code, Codex, ChatGPT and other agents are welcome. Before you start:
 
 No license has been chosen yet, so no rights are granted beyond what GitHub's terms allow.
 The owner will pick one before the first release (see [docs/REMAINING_WORK.md](docs/REMAINING_WORK.md)).
+
+## Security checks
+
+`.github/workflows/security-scan.yml` scans for committed secrets (gitleaks, full git history) and known-vulnerable dependencies (osv-scanner, plus direct Gradle dependencies) on every pull request, on pushes to `main` and weekly. It is report-only: findings show as warnings and in the run summary, with secret values redacted, and never block a merge.
